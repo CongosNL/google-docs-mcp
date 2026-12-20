@@ -1,5 +1,5 @@
 // src/server.ts
-import { FastMCP, UserError } from 'fastmcp';
+import { ToolServer, UserError } from './mcp.js';
 import { z } from 'zod';
 import { google, docs_v1, drive_v3, sheets_v4 } from 'googleapis';
 import { authorize } from './auth.js';
@@ -81,7 +81,7 @@ process.on('unhandledRejection', (reason, promise) => {
   // Don't exit process, just log the error and continue
 });
 
-const server = new FastMCP({
+const server = new ToolServer({
   name: 'Ultimate Google Docs & Sheets MCP Server',
   version: '1.0.0'
 });
@@ -2375,7 +2375,7 @@ parameters: z.object({
   templateId: z.string().describe('ID of the template document to copy from.'),
   newTitle: z.string().min(1).describe('Title for the new document.'),
   parentFolderId: z.string().optional().describe('ID of folder where document should be created. If not provided, creates in Drive root.'),
-  replacements: z.record(z.string()).optional().describe('Key-value pairs for text replacements in the template (e.g., {"{{NAME}}": "John Doe", "{{DATE}}": "2024-01-01"}).'),
+  replacements: z.record(z.string(), z.string()).optional().describe('Key-value pairs for text replacements in the template (e.g., {"{{NAME}}": "John Doe", "{{DATE}}": "2024-01-01"}).'),
 }),
 execute: async (args, { log }) => {
 const drive = await getDriveClient();
@@ -2769,14 +2769,8 @@ try {
 await initializeGoogleClient(); // Authorize BEFORE starting listeners
 console.error("Starting Ultimate Google Docs & Sheets MCP server...");
 
-      // Using stdio as before
-      const configToUse = {
-          transportType: "stdio" as const,
-      };
-
-      // Start the server with proper error handling
-      server.start(configToUse);
-      console.error(`MCP Server running using ${configToUse.transportType}. Awaiting client connection...`);
+      server.start();
+      console.error('MCP Server running using stdio. Awaiting client connection...');
 
       // Log that error handling has been enabled
       console.error('Process-level error handling configured to prevent crashes from timeout errors.');
