@@ -1,6 +1,6 @@
 # Google Docs MCP Server
 
-FastMCP server with 44 tools for Google Docs, Sheets, and Drive.
+MCP server (official TypeScript SDK v2) with 46 tools for Google Docs, Sheets, and Drive.
 
 ## Tool Categories
 
@@ -98,7 +98,8 @@ Appends markdown content to the end of a document with full formatting.
 | `src/googleSheetsApiHelpers.ts` | A1 notation parsing, range operations |
 | `src/markdownParser.ts` | Markdown-it configuration, markdown parsing utilities |
 | `src/markdownToGoogleDocs.ts` | Markdown-to-Google-Docs conversion logic |
-| `src/server.ts` | All 44 tool definitions with full parameter schemas |
+| `src/mcp.ts` | Tool registration, error handling, logging to stderr and the stdio entry point |
+| `src/server.ts` | All 46 tool definitions with full parameter schemas |
 
 ## See Also
 

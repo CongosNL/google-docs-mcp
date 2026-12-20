@@ -1,6 +1,6 @@
 // src/googleSheetsApiHelpers.ts
 import { google, sheets_v4 } from 'googleapis';
-import { UserError } from 'fastmcp';
+import { UserError } from './mcp.js';
 
 type Sheets = sheets_v4.Sheets; // Alias for convenience
 
